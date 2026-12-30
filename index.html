@@ -35,126 +35,132 @@
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
       --badge-bg: #e0e7ff;
       --badge-text: #1e40af;
+      --neon-glow: none;
     }
 
-    /* 1. Monokai 전체 인터페이스 테마 */
-    body[data-ui-theme="monokai"] {
-      --bg: #1e1f1c;
-      --card: #272822;
-      --card-alt: #2e2f28;
-      --text: #f8f8f2;
-      --muted: #9e9e8e;
-      --primary: #a6e22e;
-      --primary-hover: #8ec91e;
-      --primary-text: #1e1f1c;
-      --secondary-bg: #3e3d32;
-      --secondary-text: #f8f8f2;
-      --secondary-hover: #49483e;
-      --edit-bg: #3e3d32;
-      --edit-text: #f8f8f2;
-      --edit-hover: #4f4e42;
-      --danger: #f92672;
-      --danger-hover: #d81b60;
-      --border: #3e3d32;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-      --badge-bg: #3e3d32;
-      --badge-text: #66d9ef;
-    }
-
-    /* 2. Synthwave '84 전체 인터페이스 테마 */
+    /* 1. Synthwave '84 네온 글로우 전체 인터페이스 테마 */
     body[data-ui-theme="synthwave84"] {
-      --bg: #191326;
-      --card: #241b2f;
-      --card-alt: #2d213b;
-      --text: #f8f8f2;
-      --muted: #a69bc4;
-      --primary: #ff7edb;
-      --primary-hover: #f062c8;
-      --primary-text: #191326;
-      --secondary-bg: #342647;
-      --secondary-text: #36f9f6;
-      --secondary-hover: #43315b;
-      --edit-bg: #342647;
-      --edit-text: #f8f8f2;
-      --edit-hover: #45335d;
-      --danger: #fe4450;
-      --danger-hover: #e0313d;
-      --border: #493763;
-      --shadow: 0 8px 24px rgba(10, 5, 20, 0.55);
-      --badge-bg: #38274d;
-      --badge-text: #fede5d;
+      --bg: #120b24;
+      --card: #1d1233;
+      --card-alt: #261742;
+      --text: #fff7ff;
+      --muted: #b89ee6;
+      --primary: #ff2a85;
+      --primary-hover: #ff4da0;
+      --primary-text: #fff7ff;
+      --secondary-bg: #2d1b4e;
+      --secondary-text: #00f5ff;
+      --secondary-hover: #3b2366;
+      --edit-bg: #2d1b4e;
+      --edit-text: #ffe66d;
+      --edit-hover: #3b2366;
+      --danger: #ff0055;
+      --danger-hover: #ff3377;
+      --border: #7b2cbf;
+      --shadow: 0 0 18px rgba(255, 42, 133, 0.22), 0 0 36px rgba(0, 245, 255, 0.1);
+      --badge-bg: #2d1b4e;
+      --badge-text: #00f5ff;
+      --neon-glow: 0 0 8px rgba(255, 42, 133, 0.65);
     }
 
-    /* 3. abcdef 전체 인터페이스 테마 */
+    /* 2. Monokai 네온 포인트 테마 */
+    body[data-ui-theme="monokai"] {
+      --bg: #161714;
+      --card: #22231e;
+      --card-alt: #2b2c26;
+      --text: #f8f8f2;
+      --muted: #a6a695;
+      --primary: #a6ff00;
+      --primary-hover: #b8ff33;
+      --primary-text: #161714;
+      --secondary-bg: #36372f;
+      --secondary-text: #00e5ff;
+      --secondary-hover: #44453b;
+      --edit-bg: #36372f;
+      --edit-text: #f8f8f2;
+      --edit-hover: #44453b;
+      --danger: #ff1e7a;
+      --danger-hover: #ff4792;
+      --border: #49483e;
+      --shadow: 0 0 16px rgba(166, 255, 0, 0.12);
+      --badge-bg: #36372f;
+      --badge-text: #00e5ff;
+      --neon-glow: 0 0 6px rgba(0, 229, 255, 0.45);
+    }
+
+    /* 3. abcdef 네온 포인트 테마 */
     body[data-ui-theme="abcdef"] {
-      --bg: #0b0d0e;
-      --card: #121517;
-      --card-alt: #181c1f;
-      --text: #e6eef3;
-      --muted: #8b9bb4;
-      --primary: #75b5aa;
-      --primary-hover: #5e9e93;
-      --primary-text: #0b0d0e;
-      --secondary-bg: #1e2428;
-      --secondary-text: #a5c6e8;
-      --secondary-hover: #272f34;
-      --edit-bg: #1e2428;
-      --edit-text: #e6eef3;
-      --edit-hover: #2a3238;
-      --danger: #e06c75;
-      --danger-hover: #c9555e;
-      --border: #262d32;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      --badge-bg: #1e272d;
-      --badge-text: #75b5aa;
+      --bg: #070b10;
+      --card: #0e151d;
+      --card-alt: #151f2b;
+      --text: #eef7ff;
+      --muted: #8aa4c2;
+      --primary: #00f0ff;
+      --primary-hover: #4df5ff;
+      --primary-text: #070b10;
+      --secondary-bg: #182534;
+      --secondary-text: #72ff9c;
+      --secondary-hover: #213347;
+      --edit-bg: #182534;
+      --edit-text: #eef7ff;
+      --edit-hover: #213347;
+      --danger: #ff3b6b;
+      --danger-hover: #ff6389;
+      --border: #243952;
+      --shadow: 0 0 18px rgba(0, 240, 255, 0.14);
+      --badge-bg: #182534;
+      --badge-text: #00f0ff;
+      --neon-glow: 0 0 6px rgba(0, 240, 255, 0.45);
     }
 
-    /* 4. Dracula 전체 인터페이스 테마 */
+    /* 4. Dracula 네온 포인트 테마 */
     body[data-ui-theme="dracula"] {
-      --bg: #1e1f29;
-      --card: #282a36;
-      --card-alt: #303342;
+      --bg: #151421;
+      --card: #211f33;
+      --card-alt: #2b2842;
       --text: #f8f8f2;
-      --muted: #9ea4c4;
-      --primary: #bd93f9;
-      --primary-hover: #a97af0;
-      --primary-text: #1e1f29;
-      --secondary-bg: #383b4d;
-      --secondary-text: #8be9fd;
-      --secondary-hover: #44475a;
-      --edit-bg: #383b4d;
+      --muted: #a89fd4;
+      --primary: #ff79c6;
+      --primary-hover: #ff99d4;
+      --primary-text: #151421;
+      --secondary-bg: #322e4d;
+      --secondary-text: #50fa7b;
+      --secondary-hover: #3f3a61;
+      --edit-bg: #322e4d;
       --edit-text: #f8f8f2;
-      --edit-hover: #44475a;
+      --edit-hover: #3f3a61;
       --danger: #ff5555;
-      --danger-hover: #e04343;
-      --border: #44475a;
-      --shadow: 0 6px 22px rgba(15, 16, 22, 0.45);
-      --badge-bg: #383b4d;
-      --badge-text: #50fa7b;
+      --danger-hover: #ff7777;
+      --border: #52487a;
+      --shadow: 0 0 18px rgba(255, 121, 198, 0.16);
+      --badge-bg: #322e4d;
+      --badge-text: #8be9fd;
+      --neon-glow: 0 0 6px rgba(255, 121, 198, 0.45);
     }
 
-    /* 5. Material Ocean 전체 인터페이스 테마 */
+    /* 5. Material Ocean 네온 포인트 테마 */
     body[data-ui-theme="material-ocean"] {
-      --bg: #06090c;
-      --card: #0f111a;
-      --card-alt: #161926;
-      --text: #eeffff;
-      --muted: #8f9bb3;
-      --primary: #82aaff;
-      --primary-hover: #6996f5;
-      --primary-text: #06090c;
-      --secondary-bg: #1c2030;
-      --secondary-text: #89ddff;
-      --secondary-hover: #252a3f;
-      --edit-bg: #1c2030;
-      --edit-text: #eeffff;
-      --edit-hover: #272c42;
-      --danger: #f07178;
-      --danger-hover: #d85a61;
-      --border: #23283b;
-      --shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
-      --badge-bg: #1c2233;
-      --badge-text: #c3e88d;
+      --bg: #050912;
+      --card: #0c1221;
+      --card-alt: #131c33;
+      --text: #f2faff;
+      --muted: #8ea4cc;
+      --primary: #38f2af;
+      --primary-hover: #64f7c2;
+      --primary-text: #050912;
+      --secondary-bg: #172340;
+      --secondary-text: #66b2ff;
+      --secondary-hover: #203159;
+      --edit-bg: #172340;
+      --edit-text: #f2faff;
+      --edit-hover: #203159;
+      --danger: #ff4d6d;
+      --danger-hover: #ff758f;
+      --border: #22355e;
+      --shadow: 0 0 18px rgba(56, 242, 175, 0.14);
+      --badge-bg: #172340;
+      --badge-text: #38f2af;
+      --neon-glow: 0 0 6px rgba(56, 242, 175, 0.45);
     }
 
     * {
@@ -172,6 +178,11 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
+    body[data-ui-theme="synthwave84"] h1,
+    body[data-ui-theme="synthwave84"] h2 {
+      text-shadow: 0 0 10px rgba(255, 42, 133, 0.75), 0 0 22px rgba(0, 245, 255, 0.35);
+    }
+
     .container {
       max-width: 860px;
       margin: 0 auto;
@@ -184,7 +195,7 @@
       padding: 24px;
       box-shadow: var(--shadow);
       margin-bottom: 20px;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     h1 {
@@ -226,19 +237,21 @@
       font-size: 0.94rem;
       color: var(--text);
       background: var(--card-alt);
-      transition: border-color 0.15s ease, background 0.2s ease, color 0.2s ease;
+      transition: border-color 0.15s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
     input:focus,
     select:focus {
       outline: none;
       border-color: var(--primary);
+      box-shadow: var(--neon-glow);
     }
 
     .editor-wrapper {
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
+      box-shadow: var(--neon-glow);
     }
 
     .CodeMirror {
@@ -248,58 +261,72 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    /* Synthwave '84 CodeMirror Theme (새로 구성) */
+    /* Synthwave '84 네온 글로우 에디터 테마 */
     .cm-s-synthwave84.CodeMirror {
-      background: #262335;
-      color: #f8f8f2;
+      background: #1a0f2e;
+      color: #fff7ff;
+      text-shadow: 0 0 4px rgba(255, 247, 255, 0.2);
     }
     .cm-s-synthwave84 .CodeMirror-gutters {
-      background: #21182c;
-      border-right: 1px solid #493763;
+      background: #140b24;
+      border-right: 1px solid #7b2cbf;
     }
     .cm-s-synthwave84 .CodeMirror-linenumber {
-      color: #8c7fb3;
+      color: #9d7cd8;
+      text-shadow: 0 0 6px rgba(157, 124, 216, 0.45);
     }
     .cm-s-synthwave84 .CodeMirror-cursor {
-      border-left: 2px solid #ff7edb;
+      border-left: 2px solid #00f5ff;
+      box-shadow: 0 0 8px #00f5ff;
     }
     .cm-s-synthwave84 .CodeMirror-selected {
-      background: #463163;
+      background: rgba(255, 42, 133, 0.35);
+    }
+    .cm-s-synthwave84 .CodeMirror-activeline-background {
+      background: rgba(0, 245, 255, 0.07);
     }
     .cm-s-synthwave84 .cm-keyword {
-      color: #f97e72;
+      color: #ff2a85;
+      text-shadow: 0 0 8px rgba(255, 42, 133, 0.75);
     }
     .cm-s-synthwave84 .cm-operator {
-      color: #fe4450;
+      color: #ff6ec7;
+      text-shadow: 0 0 6px rgba(255, 110, 199, 0.6);
     }
     .cm-s-synthwave84 .cm-variable,
     .cm-s-synthwave84 .cm-variable-2,
     .cm-s-synthwave84 .cm-def {
       color: #ff7edb;
+      text-shadow: 0 0 8px rgba(255, 126, 219, 0.65);
     }
     .cm-s-synthwave84 .cm-string,
     .cm-s-synthwave84 .cm-string-2 {
-      color: #ff8b39;
+      color: #ff9e44;
+      text-shadow: 0 0 7px rgba(255, 158, 68, 0.65);
     }
     .cm-s-synthwave84 .cm-number,
     .cm-s-synthwave84 .cm-atom {
-      color: #f97e72;
+      color: #ffe66d;
+      text-shadow: 0 0 8px rgba(255, 230, 109, 0.7);
     }
     .cm-s-synthwave84 .cm-comment {
-      color: #848bbd;
+      color: #8b7cc4;
       font-style: italic;
     }
     .cm-s-synthwave84 .cm-property,
     .cm-s-synthwave84 .cm-attribute {
-      color: #36f9f6;
+      color: #00f5ff;
+      text-shadow: 0 0 8px rgba(0, 245, 255, 0.72);
     }
     .cm-s-synthwave84 .cm-tag,
     .cm-s-synthwave84 .cm-qualifier {
-      color: #72f1b8;
+      color: #39ff9c;
+      text-shadow: 0 0 8px rgba(57, 255, 156, 0.68);
     }
     .cm-s-synthwave84 .cm-meta,
     .cm-s-synthwave84 .cm-builtin {
-      color: #fede5d;
+      color: #ffe66d;
+      text-shadow: 0 0 8px rgba(255, 230, 109, 0.72);
     }
 
     .btn-row {
@@ -316,12 +343,13 @@
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-primary {
       background: var(--primary);
       color: var(--primary-text);
+      box-shadow: var(--neon-glow);
     }
 
     .btn-primary:hover {
@@ -425,6 +453,7 @@
       border-radius: 999px;
       background: var(--badge-bg);
       color: var(--badge-text);
+      box-shadow: var(--neon-glow);
     }
 
     .memo-highlight-box {
@@ -481,7 +510,7 @@
         <div style="min-width: 170px;">
           <label for="auth-theme-select">전체 테마</label>
           <select id="auth-theme-select" class="theme-sync-select">
-            <option value="synthwave84">synthwave '84</option>
+            <option value="synthwave84">synthwave '84 (neon glow)</option>
             <option value="monokai">monokai</option>
             <option value="abcdef">abcdef</option>
             <option value="dracula">dracula</option>
@@ -543,7 +572,7 @@
           <div>
             <label for="theme-select">전체 테마 (UI & 코드 일괄)</label>
             <select id="theme-select" class="theme-sync-select">
-              <option value="synthwave84">synthwave '84</option>
+              <option value="synthwave84">synthwave '84 (neon glow)</option>
               <option value="monokai">monokai</option>
               <option value="abcdef">abcdef</option>
               <option value="dracula">dracula</option>
@@ -669,6 +698,7 @@
       mode: LANGUAGE_MODE_MAP[languageSelect.value],
       theme: currentGlobalTheme,
       lineNumbers: true,
+      styleActiveLine: true,
       indentUnit: 4,
       tabSize: 4,
       lineWrapping: true
