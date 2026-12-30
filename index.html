@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>나만의 클라우드 메모장</title>
+  <title>나만의 코드 & 클라우드 메모장</title>
+
+  <!-- CodeMirror 5 Core CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <!-- Requested & Popular Themes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/monokai.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/synthwave-84.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/abcdef.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-ocean.min.css" />
+
   <style>
     :root {
       --bg: #f5f7fb;
@@ -32,7 +42,7 @@
     }
 
     .container {
-      max-width: 760px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
@@ -60,6 +70,13 @@
       margin-bottom: 14px;
     }
 
+    .toolbar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
     label {
       display: block;
       font-size: 0.88rem;
@@ -69,33 +86,40 @@
 
     input[type="text"],
     input[type="password"],
-    textarea {
+    select {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 9px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text);
       background: #fff;
     }
 
     input:focus,
-    textarea:focus {
+    select:focus {
       outline: none;
       border-color: var(--primary);
     }
 
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-      line-height: 1.5;
+    .editor-wrapper {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .CodeMirror {
+      height: 240px;
+      font-size: 14px;
+      line-height: 1.55;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
     .btn-row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 8px;
+      margin-top: 12px;
     }
 
     button {
@@ -175,30 +199,61 @@
 
     .memo-list {
       display: grid;
-      gap: 12px;
+      gap: 14px;
     }
 
     .memo-item {
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 15px;
+      border-radius: 12px;
+      padding: 16px;
       background: #fafafa;
+    }
+
+    .memo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
 
     .memo-title {
       font-weight: 700;
-      font-size: 1.02rem;
-      margin-bottom: 6px;
+      font-size: 1.05rem;
       word-break: break-word;
     }
 
-    .memo-content {
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #1e40af;
+    }
+
+    .badge.theme-badge {
+      background: #e5e7eb;
       color: #374151;
-      font-size: 0.94rem;
-      white-space: pre-wrap;
-      word-break: break-word;
+    }
+
+    .memo-highlight-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
       margin-bottom: 10px;
-      line-height: 1.5;
+    }
+
+    .memo-highlight-box .CodeMirror {
+      height: auto;
+      max-height: 320px;
     }
 
     .memo-footer {
@@ -235,8 +290,8 @@
   <div class="container">
     <!-- 로그인 / 회원가입 화면 -->
     <div id="auth-section" class="card">
-      <h1>클라우드 메모장</h1>
-      <p class="subtitle">아이디와 비밀번호로 로그인해 메모를 저장하세요. (비밀번호는 6자 이상)</p>
+      <h1>클라우드 코드 메모장</h1>
+      <p class="subtitle">아이디와 비밀번호로 로그인해 코드와 메모를 저장하세요. (비밀번호는 6자 이상)</p>
 
       <div class="form-group">
         <label for="username-input">아이디 (영문·숫자)</label>
@@ -261,7 +316,7 @@
       <div class="card">
         <div class="topbar">
           <div>
-            <h1>내 메모장</h1>
+            <h1>내 코드 메모장</h1>
             <p class="user-badge">로그인 계정: <strong id="current-user-id">-</strong></p>
           </div>
           <button id="logout-btn" class="btn-edit" type="button">로그아웃</button>
@@ -269,12 +324,40 @@
 
         <div class="form-group">
           <label for="memo-title">제목</label>
-          <input type="text" id="memo-title" placeholder="메모 제목을 입력하세요" />
+          <input type="text" id="memo-title" placeholder="메모 또는 코드 제목을 입력하세요" />
+        </div>
+
+        <div class="toolbar-grid">
+          <div>
+            <label for="language-select">언어 (Language)</label>
+            <select id="language-select">
+              <option value="text">text (일반 텍스트)</option>
+              <option value="c">c</option>
+              <option value="cpp">c++</option>
+              <option value="python">python</option>
+              <option value="javascript">javascript</option>
+              <option value="htmlmixed">html</option>
+              <option value="css">css</option>
+              <option value="json">json</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="theme-select">테마 (Theme)</label>
+            <select id="theme-select">
+              <option value="monokai">monokai</option>
+              <option value="synthwave-84">synthwave '84</option>
+              <option value="abcdef">abcdef</option>
+              <option value="dracula">dracula</option>
+              <option value="material-ocean">material-ocean</option>
+              <option value="default">default (light)</option>
+            </select>
+          </div>
         </div>
 
         <div class="form-group">
-          <label for="memo-content">내용</label>
-          <textarea id="memo-content" placeholder="메모 내용을 입력하세요"></textarea>
+          <label for="memo-editor-container">내용</label>
+          <div id="memo-editor-container" class="editor-wrapper"></div>
         </div>
 
         <div class="btn-row">
@@ -293,6 +376,15 @@
       </div>
     </div>
   </div>
+
+  <!-- CodeMirror 5 Core & Language Modes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -340,11 +432,53 @@
     const currentUserIdEl = document.getElementById("current-user-id");
 
     const memoTitleInput = document.getElementById("memo-title");
-    const memoContentInput = document.getElementById("memo-content");
+    const languageSelect = document.getElementById("language-select");
+    const themeSelect = document.getElementById("theme-select");
+    const editorContainer = document.getElementById("memo-editor-container");
     const saveMemoBtn = document.getElementById("save-memo-btn");
     const cancelEditBtn = document.getElementById("cancel-edit-btn");
     const memoStatus = document.getElementById("memo-status");
     const memoListEl = document.getElementById("memo-list");
+
+    const LANGUAGE_MODE_MAP = {
+      text: "text/plain",
+      c: "text/x-csrc",
+      cpp: "text/x-c++src",
+      python: "python",
+      javascript: "javascript",
+      htmlmixed: "htmlmixed",
+      css: "css",
+      json: { name: "javascript", json: true }
+    };
+
+    const THEME_LABEL_MAP = {
+      monokai: "monokai",
+      "synthwave-84": "synthwave '84",
+      abcdef: "abcdef",
+      dracula: "dracula",
+      "material-ocean": "material-ocean",
+      default: "default (light)"
+    };
+
+    const editor = CodeMirror(editorContainer, {
+      value: "",
+      mode: LANGUAGE_MODE_MAP[languageSelect.value],
+      theme: themeSelect.value,
+      lineNumbers: true,
+      indentUnit: 4,
+      tabSize: 4,
+      lineWrapping: true
+    });
+
+    function applyEditorSettings() {
+      const lang = languageSelect.value;
+      const theme = themeSelect.value;
+      editor.setOption("mode", LANGUAGE_MODE_MAP[lang] || "text/plain");
+      editor.setOption("theme", theme);
+    }
+
+    languageSelect.addEventListener("change", applyEditorSettings);
+    themeSelect.addEventListener("change", applyEditorSettings);
 
     let editingMemoId = null;
 
@@ -369,7 +503,10 @@
     function resetMemoForm() {
       editingMemoId = null;
       memoTitleInput.value = "";
-      memoContentInput.value = "";
+      languageSelect.value = "text";
+      themeSelect.value = "monokai";
+      applyEditorSettings();
+      editor.setValue("");
       saveMemoBtn.textContent = "메모 저장";
       cancelEditBtn.classList.add("hidden");
     }
@@ -434,9 +571,11 @@
       if (!user) return;
 
       const title = memoTitleInput.value.trim();
-      const content = memoContentInput.value.trim();
+      const content = editor.getValue();
+      const language = languageSelect.value;
+      const theme = themeSelect.value;
 
-      if (!title && !content) {
+      if (!title && !content.trim()) {
         setMemoMessage("제목이나 내용 중 하나는 입력해 주세요.");
         return;
       }
@@ -450,6 +589,8 @@
           await updateDoc(memoDocRef, {
             title: title || "제목 없음",
             content,
+            language,
+            theme,
             updatedAt: serverTimestamp()
           });
           setMemoMessage("메모가 수정되었습니다.");
@@ -457,6 +598,8 @@
           await addDoc(userMemosCol, {
             title: title || "제목 없음",
             content,
+            language,
+            theme,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp()
           });
@@ -488,16 +631,37 @@
         memoListEl.innerHTML = "";
         snapshot.forEach((docSnap) => {
           const data = docSnap.data();
+          const memoLang = LANGUAGE_MODE_MAP[data.language] ? data.language : "text";
+          const memoTheme = THEME_LABEL_MAP[data.theme] ? data.theme : "monokai";
+
           const item = document.createElement("div");
           item.className = "memo-item";
+
+          const headerEl = document.createElement("div");
+          headerEl.className = "memo-header";
 
           const titleEl = document.createElement("div");
           titleEl.className = "memo-title";
           titleEl.textContent = data.title || "제목 없음";
 
-          const contentEl = document.createElement("div");
-          contentEl.className = "memo-content";
-          contentEl.textContent = data.content || "";
+          const badgesEl = document.createElement("div");
+          badgesEl.className = "badges";
+
+          const langBadge = document.createElement("span");
+          langBadge.className = "badge";
+          langBadge.textContent = memoLang;
+
+          const themeBadge = document.createElement("span");
+          themeBadge.className = "badge theme-badge";
+          themeBadge.textContent = THEME_LABEL_MAP[memoTheme] || memoTheme;
+
+          badgesEl.appendChild(langBadge);
+          badgesEl.appendChild(themeBadge);
+          headerEl.appendChild(titleEl);
+          headerEl.appendChild(badgesEl);
+
+          const highlightBox = document.createElement("div");
+          highlightBox.className = "memo-highlight-box";
 
           const footerEl = document.createElement("div");
           footerEl.className = "memo-footer";
@@ -520,10 +684,14 @@
           editBtn.addEventListener("click", () => {
             editingMemoId = docSnap.id;
             memoTitleInput.value = data.title || "";
-            memoContentInput.value = data.content || "";
+            languageSelect.value = memoLang;
+            themeSelect.value = memoTheme;
+            applyEditorSettings();
+            editor.setValue(data.content || "");
             saveMemoBtn.textContent = "수정 완료";
             cancelEditBtn.classList.remove("hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
+            setTimeout(() => editor.refresh(), 50);
           });
 
           const delBtn = document.createElement("button");
@@ -547,10 +715,20 @@
           footerEl.appendChild(dateEl);
           footerEl.appendChild(actionsEl);
 
-          item.appendChild(titleEl);
-          item.appendChild(contentEl);
+          item.appendChild(headerEl);
+          item.appendChild(highlightBox);
           item.appendChild(footerEl);
           memoListEl.appendChild(item);
+
+          // 읽기 전용 하이라이팅 뷰어 렌더링
+          CodeMirror(highlightBox, {
+            value: data.content || "",
+            mode: LANGUAGE_MODE_MAP[memoLang],
+            theme: memoTheme,
+            readOnly: true,
+            lineNumbers: true,
+            lineWrapping: true
+          });
         });
       } catch (err) {
         memoListEl.innerHTML = `<p class="empty" style="color:#dc2626;">불러오기 오류: ${err.message}</p>`;
@@ -563,6 +741,7 @@
         memoSection.classList.remove("hidden");
         currentUserIdEl.textContent = extractIdFromEmail(user.email);
         setMemoMessage("");
+        setTimeout(() => editor.refresh(), 50);
         await loadMemos(user.uid);
       } else {
         memoSection.classList.add("hidden");
