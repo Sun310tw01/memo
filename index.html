@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나만의 클라우드 메모장</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #eef2ff;
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: #e0e7ff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-hover);
+    }
+
+    .btn-edit {
+      background: #f3f4f6;
+      color: var(--text);
+      padding: 7px 12px;
+      font-size: 0.84rem;
+    }
+
+    .btn-edit:hover {
+      background: #e5e7eb;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      min-height: 20px;
+      color: var(--danger);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .user-badge {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .user-badge strong {
+      color: var(--text);
+    }
+
+    .memo-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .memo-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px;
+      background: #fafafa;
+    }
+
+    .memo-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .memo-content {
+      color: #374151;
+      font-size: 0.94rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .memo-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .memo-date {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .memo-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 0;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 로그인 / 회원가입 화면 -->
+    <div id="auth-section" class="card">
+      <h1>클라우드 메모장</h1>
+      <p class="subtitle">아이디와 비밀번호로 로그인해 메모를 저장하세요. (비밀번호는 6자 이상)</p>
+
+      <div class="form-group">
+        <label for="username-input">아이디 (영문·숫자)</label>
+        <input type="text" id="username-input" placeholder="예: myid01" autocomplete="username" />
+      </div>
+
+      <div class="form-group">
+        <label for="password-input">비밀번호</label>
+        <input type="password" id="password-input" placeholder="6자 이상 입력" autocomplete="current-password" />
+      </div>
+
+      <div class="btn-row">
+        <button id="login-btn" class="btn-primary" type="button">로그인</button>
+        <button id="signup-btn" class="btn-secondary" type="button">회원가입</button>
+      </div>
+
+      <p id="auth-status" class="status"></p>
+    </div>
+
+    <!-- 메모장 화면 -->
+    <div id="memo-section" class="hidden">
+      <div class="card">
+        <div class="topbar">
+          <div>
+            <h1>내 메모장</h1>
+            <p class="user-badge">로그인 계정: <strong id="current-user-id">-</strong></p>
+          </div>
+          <button id="logout-btn" class="btn-edit" type="button">로그아웃</button>
+        </div>
+
+        <div class="form-group">
+          <label for="memo-title">제목</label>
+          <input type="text" id="memo-title" placeholder="메모 제목을 입력하세요" />
+        </div>
+
+        <div class="form-group">
+          <label for="memo-content">내용</label>
+          <textarea id="memo-content" placeholder="메모 내용을 입력하세요"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button id="save-memo-btn" class="btn-primary" type="button">메모 저장</button>
+          <button id="cancel-edit-btn" class="btn-edit hidden" type="button">수정 취소</button>
+        </div>
+
+        <p id="memo-status" class="status"></p>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 14px;">저장된 메모</h2>
+        <div id="memo-list" class="memo-list">
+          <p class="empty">불러오는 중...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      doc,
+      updateDoc,
+      deleteDoc,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDNVs9ySGMrVOWvGdISWMaWxzGSSUil0JQ",
+      authDomain: "memo-81049.firebaseapp.com",
+      projectId: "memo-81049",
+      storageBucket: "memo-81049.firebasestorage.app",
+      messagingSenderId: "299968196487",
+      appId: "1:299968196487:web:912d486312637381592d22"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const authSection = document.getElementById("auth-section");
+    const memoSection = document.getElementById("memo-section");
+    const usernameInput = document.getElementById("username-input");
+    const passwordInput = document.getElementById("password-input");
+    const loginBtn = document.getElementById("login-btn");
+    const signupBtn = document.getElementById("signup-btn");
+    const logoutBtn = document.getElementById("logout-btn");
+    const authStatus = document.getElementById("auth-status");
+    const currentUserIdEl = document.getElementById("current-user-id");
+
+    const memoTitleInput = document.getElementById("memo-title");
+    const memoContentInput = document.getElementById("memo-content");
+    const saveMemoBtn = document.getElementById("save-memo-btn");
+    const cancelEditBtn = document.getElementById("cancel-edit-btn");
+    const memoStatus = document.getElementById("memo-status");
+    const memoListEl = document.getElementById("memo-list");
+
+    let editingMemoId = null;
+
+    function idToEmail(rawId) {
+      const cleaned = rawId.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+      return `${cleaned}@memo.local`;
+    }
+
+    function extractIdFromEmail(email) {
+      if (!email) return "-";
+      return email.replace(/@memo\.local$/i, "");
+    }
+
+    function setAuthMessage(msg) {
+      authStatus.textContent = msg;
+    }
+
+    function setMemoMessage(msg) {
+      memoStatus.textContent = msg;
+    }
+
+    function resetMemoForm() {
+      editingMemoId = null;
+      memoTitleInput.value = "";
+      memoContentInput.value = "";
+      saveMemoBtn.textContent = "메모 저장";
+      cancelEditBtn.classList.add("hidden");
+    }
+
+    signupBtn.addEventListener("click", async () => {
+      const rawId = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!rawId) {
+        setAuthMessage("아이디를 입력해 주세요.");
+        return;
+      }
+      if (password.length < 6) {
+        setAuthMessage("비밀번호는 6자 이상이어야 합니다.");
+        return;
+      }
+
+      setAuthMessage("회원가입 처리 중...");
+      try {
+        await createUserWithEmailAndPassword(auth, idToEmail(rawId), password);
+        setAuthMessage("");
+      } catch (err) {
+        if (err.code === "auth/email-already-in-use") {
+          setAuthMessage("이미 사용 중인 아이디입니다.");
+        } else if (err.code === "auth/invalid-email") {
+          setAuthMessage("영문과 숫자로 된 아이디를 입력해 주세요.");
+        } else {
+          setAuthMessage("회원가입 실패: " + err.message);
+        }
+      }
+    });
+
+    loginBtn.addEventListener("click", async () => {
+      const rawId = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!rawId || !password) {
+        setAuthMessage("아이디와 비밀번호를 모두 입력해 주세요.");
+        return;
+      }
+
+      setAuthMessage("로그인 중...");
+      try {
+        await signInWithEmailAndPassword(auth, idToEmail(rawId), password);
+        setAuthMessage("");
+      } catch (err) {
+        if (err.code === "auth/invalid-credential" || err.code === "auth/user-not-found" || err.code === "auth/wrong-password") {
+          setAuthMessage("아이디 또는 비밀번호가 올바르지 않습니다.");
+        } else {
+          setAuthMessage("로그인 실패: " + err.message);
+        }
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      resetMemoForm();
+      await signOut(auth);
+    });
+
+    saveMemoBtn.addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user) return;
+
+      const title = memoTitleInput.value.trim();
+      const content = memoContentInput.value.trim();
+
+      if (!title && !content) {
+        setMemoMessage("제목이나 내용 중 하나는 입력해 주세요.");
+        return;
+      }
+
+      setMemoMessage("저장 중...");
+      const userMemosCol = collection(db, "users", user.uid, "memos");
+
+      try {
+        if (editingMemoId) {
+          const memoDocRef = doc(db, "users", user.uid, "memos", editingMemoId);
+          await updateDoc(memoDocRef, {
+            title: title || "제목 없음",
+            content,
+            updatedAt: serverTimestamp()
+          });
+          setMemoMessage("메모가 수정되었습니다.");
+        } else {
+          await addDoc(userMemosCol, {
+            title: title || "제목 없음",
+            content,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          setMemoMessage("메모가 저장되었습니다.");
+        }
+        resetMemoForm();
+        await loadMemos(user.uid);
+      } catch (err) {
+        setMemoMessage("저장 실패 (Firestore 규칙을 확인해 주세요): " + err.message);
+      }
+    });
+
+    cancelEditBtn.addEventListener("click", () => {
+      resetMemoForm();
+      setMemoMessage("");
+    });
+
+    async function loadMemos(uid) {
+      memoListEl.innerHTML = '<p class="empty">메모를 불러오는 중...</p>';
+      try {
+        const q = query(collection(db, "users", uid, "memos"), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(q);
+
+        if (snapshot.empty) {
+          memoListEl.innerHTML = '<p class="empty">아직 저장된 메모가 없습니다.</p>';
+          return;
+        }
+
+        memoListEl.innerHTML = "";
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          const item = document.createElement("div");
+          item.className = "memo-item";
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "memo-title";
+          titleEl.textContent = data.title || "제목 없음";
+
+          const contentEl = document.createElement("div");
+          contentEl.className = "memo-content";
+          contentEl.textContent = data.content || "";
+
+          const footerEl = document.createElement("div");
+          footerEl.className = "memo-footer";
+
+          const dateEl = document.createElement("span");
+          dateEl.className = "memo-date";
+          if (data.createdAt && typeof data.createdAt.toDate === "function") {
+            dateEl.textContent = data.createdAt.toDate().toLocaleString("ko-KR");
+          } else {
+            dateEl.textContent = "방금 전";
+          }
+
+          const actionsEl = document.createElement("div");
+          actionsEl.className = "memo-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.className = "btn-edit";
+          editBtn.type = "button";
+          editBtn.textContent = "수정";
+          editBtn.addEventListener("click", () => {
+            editingMemoId = docSnap.id;
+            memoTitleInput.value = data.title || "";
+            memoContentInput.value = data.content || "";
+            saveMemoBtn.textContent = "수정 완료";
+            cancelEditBtn.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.className = "btn-danger";
+          delBtn.type = "button";
+          delBtn.textContent = "삭제";
+          delBtn.addEventListener("click", async () => {
+            try {
+              await deleteDoc(doc(db, "users", uid, "memos", docSnap.id));
+              if (editingMemoId === docSnap.id) {
+                resetMemoForm();
+              }
+              await loadMemos(uid);
+            } catch (err) {
+              setMemoMessage("삭제 실패: " + err.message);
+            }
+          });
+
+          actionsEl.appendChild(editBtn);
+          actionsEl.appendChild(delBtn);
+          footerEl.appendChild(dateEl);
+          footerEl.appendChild(actionsEl);
+
+          item.appendChild(titleEl);
+          item.appendChild(contentEl);
+          item.appendChild(footerEl);
+          memoListEl.appendChild(item);
+        });
+      } catch (err) {
+        memoListEl.innerHTML = `<p class="empty" style="color:#dc2626;">불러오기 오류: ${err.message}</p>`;
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        authSection.classList.add("hidden");
+        memoSection.classList.remove("hidden");
+        currentUserIdEl.textContent = extractIdFromEmail(user.email);
+        setMemoMessage("");
+        await loadMemos(user.uid);
+      } else {
+        memoSection.classList.add("hidden");
+        authSection.classList.remove("hidden");
+        usernameInput.value = "";
+        passwordInput.value = "";
+      }
+    });
+  </script>
+</body>
+</html>
