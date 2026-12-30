@@ -7,9 +7,8 @@
 
   <!-- CodeMirror 5 Core CSS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
-  <!-- Requested & Popular Themes -->
+  <!-- Themes -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/monokai.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/synthwave-84.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/abcdef.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-ocean.min.css" />
@@ -18,13 +17,144 @@
     :root {
       --bg: #f5f7fb;
       --card: #ffffff;
+      --card-alt: #fafafa;
       --text: #1f2937;
       --muted: #6b7280;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
+      --primary-text: #ffffff;
+      --secondary-bg: #eef2ff;
+      --secondary-text: #2563eb;
+      --secondary-hover: #e0e7ff;
+      --edit-bg: #f3f4f6;
+      --edit-text: #1f2937;
+      --edit-hover: #e5e7eb;
       --danger: #dc2626;
       --danger-hover: #b91c1c;
       --border: #e5e7eb;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      --badge-bg: #e0e7ff;
+      --badge-text: #1e40af;
+    }
+
+    /* 1. Monokai 전체 인터페이스 테마 */
+    body[data-ui-theme="monokai"] {
+      --bg: #1e1f1c;
+      --card: #272822;
+      --card-alt: #2e2f28;
+      --text: #f8f8f2;
+      --muted: #9e9e8e;
+      --primary: #a6e22e;
+      --primary-hover: #8ec91e;
+      --primary-text: #1e1f1c;
+      --secondary-bg: #3e3d32;
+      --secondary-text: #f8f8f2;
+      --secondary-hover: #49483e;
+      --edit-bg: #3e3d32;
+      --edit-text: #f8f8f2;
+      --edit-hover: #4f4e42;
+      --danger: #f92672;
+      --danger-hover: #d81b60;
+      --border: #3e3d32;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --badge-bg: #3e3d32;
+      --badge-text: #66d9ef;
+    }
+
+    /* 2. Synthwave '84 전체 인터페이스 테마 */
+    body[data-ui-theme="synthwave84"] {
+      --bg: #191326;
+      --card: #241b2f;
+      --card-alt: #2d213b;
+      --text: #f8f8f2;
+      --muted: #a69bc4;
+      --primary: #ff7edb;
+      --primary-hover: #f062c8;
+      --primary-text: #191326;
+      --secondary-bg: #342647;
+      --secondary-text: #36f9f6;
+      --secondary-hover: #43315b;
+      --edit-bg: #342647;
+      --edit-text: #f8f8f2;
+      --edit-hover: #45335d;
+      --danger: #fe4450;
+      --danger-hover: #e0313d;
+      --border: #493763;
+      --shadow: 0 8px 24px rgba(10, 5, 20, 0.55);
+      --badge-bg: #38274d;
+      --badge-text: #fede5d;
+    }
+
+    /* 3. abcdef 전체 인터페이스 테마 */
+    body[data-ui-theme="abcdef"] {
+      --bg: #0b0d0e;
+      --card: #121517;
+      --card-alt: #181c1f;
+      --text: #e6eef3;
+      --muted: #8b9bb4;
+      --primary: #75b5aa;
+      --primary-hover: #5e9e93;
+      --primary-text: #0b0d0e;
+      --secondary-bg: #1e2428;
+      --secondary-text: #a5c6e8;
+      --secondary-hover: #272f34;
+      --edit-bg: #1e2428;
+      --edit-text: #e6eef3;
+      --edit-hover: #2a3238;
+      --danger: #e06c75;
+      --danger-hover: #c9555e;
+      --border: #262d32;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --badge-bg: #1e272d;
+      --badge-text: #75b5aa;
+    }
+
+    /* 4. Dracula 전체 인터페이스 테마 */
+    body[data-ui-theme="dracula"] {
+      --bg: #1e1f29;
+      --card: #282a36;
+      --card-alt: #303342;
+      --text: #f8f8f2;
+      --muted: #9ea4c4;
+      --primary: #bd93f9;
+      --primary-hover: #a97af0;
+      --primary-text: #1e1f29;
+      --secondary-bg: #383b4d;
+      --secondary-text: #8be9fd;
+      --secondary-hover: #44475a;
+      --edit-bg: #383b4d;
+      --edit-text: #f8f8f2;
+      --edit-hover: #44475a;
+      --danger: #ff5555;
+      --danger-hover: #e04343;
+      --border: #44475a;
+      --shadow: 0 6px 22px rgba(15, 16, 22, 0.45);
+      --badge-bg: #383b4d;
+      --badge-text: #50fa7b;
+    }
+
+    /* 5. Material Ocean 전체 인터페이스 테마 */
+    body[data-ui-theme="material-ocean"] {
+      --bg: #06090c;
+      --card: #0f111a;
+      --card-alt: #161926;
+      --text: #eeffff;
+      --muted: #8f9bb3;
+      --primary: #82aaff;
+      --primary-hover: #6996f5;
+      --primary-text: #06090c;
+      --secondary-bg: #1c2030;
+      --secondary-text: #89ddff;
+      --secondary-hover: #252a3f;
+      --edit-bg: #1c2030;
+      --edit-text: #eeffff;
+      --edit-hover: #272c42;
+      --danger: #f07178;
+      --danger-hover: #d85a61;
+      --border: #23283b;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+      --badge-bg: #1c2233;
+      --badge-text: #c3e88d;
     }
 
     * {
@@ -39,6 +169,7 @@
       color: var(--text);
       min-height: 100vh;
       padding: 24px 16px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .container {
@@ -51,8 +182,9 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      box-shadow: var(--shadow);
       margin-bottom: 20px;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     h1 {
@@ -93,7 +225,8 @@
       border-radius: 9px;
       font-size: 0.94rem;
       color: var(--text);
-      background: #fff;
+      background: var(--card-alt);
+      transition: border-color 0.15s ease, background 0.2s ease, color 0.2s ease;
     }
 
     input:focus,
@@ -115,6 +248,60 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
+    /* Synthwave '84 CodeMirror Theme (새로 구성) */
+    .cm-s-synthwave84.CodeMirror {
+      background: #262335;
+      color: #f8f8f2;
+    }
+    .cm-s-synthwave84 .CodeMirror-gutters {
+      background: #21182c;
+      border-right: 1px solid #493763;
+    }
+    .cm-s-synthwave84 .CodeMirror-linenumber {
+      color: #8c7fb3;
+    }
+    .cm-s-synthwave84 .CodeMirror-cursor {
+      border-left: 2px solid #ff7edb;
+    }
+    .cm-s-synthwave84 .CodeMirror-selected {
+      background: #463163;
+    }
+    .cm-s-synthwave84 .cm-keyword {
+      color: #f97e72;
+    }
+    .cm-s-synthwave84 .cm-operator {
+      color: #fe4450;
+    }
+    .cm-s-synthwave84 .cm-variable,
+    .cm-s-synthwave84 .cm-variable-2,
+    .cm-s-synthwave84 .cm-def {
+      color: #ff7edb;
+    }
+    .cm-s-synthwave84 .cm-string,
+    .cm-s-synthwave84 .cm-string-2 {
+      color: #ff8b39;
+    }
+    .cm-s-synthwave84 .cm-number,
+    .cm-s-synthwave84 .cm-atom {
+      color: #f97e72;
+    }
+    .cm-s-synthwave84 .cm-comment {
+      color: #848bbd;
+      font-style: italic;
+    }
+    .cm-s-synthwave84 .cm-property,
+    .cm-s-synthwave84 .cm-attribute {
+      color: #36f9f6;
+    }
+    .cm-s-synthwave84 .cm-tag,
+    .cm-s-synthwave84 .cm-qualifier {
+      color: #72f1b8;
+    }
+    .cm-s-synthwave84 .cm-meta,
+    .cm-s-synthwave84 .cm-builtin {
+      color: #fede5d;
+    }
+
     .btn-row {
       display: flex;
       gap: 10px;
@@ -129,12 +316,12 @@
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: var(--primary-text);
     }
 
     .btn-primary:hover {
@@ -142,17 +329,17 @@
     }
 
     .btn-secondary {
-      background: #eef2ff;
-      color: var(--primary);
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
     }
 
     .btn-secondary:hover {
-      background: #e0e7ff;
+      background: var(--secondary-hover);
     }
 
     .btn-danger {
       background: var(--danger);
-      color: #fff;
+      color: #ffffff;
       padding: 7px 12px;
       font-size: 0.84rem;
     }
@@ -162,14 +349,14 @@
     }
 
     .btn-edit {
-      background: #f3f4f6;
-      color: var(--text);
+      background: var(--edit-bg);
+      color: var(--edit-text);
       padding: 7px 12px;
       font-size: 0.84rem;
     }
 
     .btn-edit:hover {
-      background: #e5e7eb;
+      background: var(--edit-hover);
     }
 
     .status {
@@ -206,7 +393,8 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
-      background: #fafafa;
+      background: var(--card-alt);
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .memo-header {
@@ -235,13 +423,8 @@
       font-weight: 600;
       padding: 3px 8px;
       border-radius: 999px;
-      background: #e0e7ff;
-      color: #1e40af;
-    }
-
-    .badge.theme-badge {
-      background: #e5e7eb;
-      color: #374151;
+      background: var(--badge-bg);
+      color: var(--badge-text);
     }
 
     .memo-highlight-box {
@@ -286,12 +469,27 @@
     }
   </style>
 </head>
-<body>
+<body data-ui-theme="synthwave84">
   <div class="container">
     <!-- 로그인 / 회원가입 화면 -->
     <div id="auth-section" class="card">
-      <h1>클라우드 코드 메모장</h1>
-      <p class="subtitle">아이디와 비밀번호로 로그인해 코드와 메모를 저장하세요. (비밀번호는 6자 이상)</p>
+      <div class="topbar" style="margin-bottom: 10px;">
+        <div>
+          <h1>클라우드 코드 메모장</h1>
+          <p class="subtitle" style="margin-bottom: 0;">아이디와 비밀번호로 로그인해 코드와 메모를 저장하세요. (비밀번호는 6자 이상)</p>
+        </div>
+        <div style="min-width: 170px;">
+          <label for="auth-theme-select">전체 테마</label>
+          <select id="auth-theme-select" class="theme-sync-select">
+            <option value="synthwave84">synthwave '84</option>
+            <option value="monokai">monokai</option>
+            <option value="abcdef">abcdef</option>
+            <option value="dracula">dracula</option>
+            <option value="material-ocean">material-ocean</option>
+            <option value="default">default (light)</option>
+          </select>
+        </div>
+      </div>
 
       <div class="form-group">
         <label for="username-input">아이디 (영문·숫자)</label>
@@ -343,10 +541,10 @@
           </div>
 
           <div>
-            <label for="theme-select">테마 (Theme)</label>
-            <select id="theme-select">
+            <label for="theme-select">전체 테마 (UI & 코드 일괄)</label>
+            <select id="theme-select" class="theme-sync-select">
+              <option value="synthwave84">synthwave '84</option>
               <option value="monokai">monokai</option>
-              <option value="synthwave-84">synthwave '84</option>
               <option value="abcdef">abcdef</option>
               <option value="dracula">dracula</option>
               <option value="material-ocean">material-ocean</option>
@@ -421,6 +619,27 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    const THEME_STORAGE_KEY = "cloud_memo_global_theme";
+    const LANGUAGE_MODE_MAP = {
+      text: "text/plain",
+      c: "text/x-csrc",
+      cpp: "text/x-c++src",
+      python: "python",
+      javascript: "javascript",
+      htmlmixed: "htmlmixed",
+      css: "css",
+      json: { name: "javascript", json: true }
+    };
+
+    const VALID_THEMES = new Set([
+      "synthwave84",
+      "monokai",
+      "abcdef",
+      "dracula",
+      "material-ocean",
+      "default"
+    ]);
+
     const authSection = document.getElementById("auth-section");
     const memoSection = document.getElementById("memo-section");
     const usernameInput = document.getElementById("username-input");
@@ -433,52 +652,59 @@
 
     const memoTitleInput = document.getElementById("memo-title");
     const languageSelect = document.getElementById("language-select");
-    const themeSelect = document.getElementById("theme-select");
+    const themeSelects = Array.from(document.querySelectorAll(".theme-sync-select"));
     const editorContainer = document.getElementById("memo-editor-container");
     const saveMemoBtn = document.getElementById("save-memo-btn");
     const cancelEditBtn = document.getElementById("cancel-edit-btn");
     const memoStatus = document.getElementById("memo-status");
     const memoListEl = document.getElementById("memo-list");
 
-    const LANGUAGE_MODE_MAP = {
-      text: "text/plain",
-      c: "text/x-csrc",
-      cpp: "text/x-c++src",
-      python: "python",
-      javascript: "javascript",
-      htmlmixed: "htmlmixed",
-      css: "css",
-      json: { name: "javascript", json: true }
-    };
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    let currentGlobalTheme = VALID_THEMES.has(savedTheme) ? savedTheme : "synthwave84";
 
-    const THEME_LABEL_MAP = {
-      monokai: "monokai",
-      "synthwave-84": "synthwave '84",
-      abcdef: "abcdef",
-      dracula: "dracula",
-      "material-ocean": "material-ocean",
-      default: "default (light)"
-    };
+    const viewerEditors = [];
 
     const editor = CodeMirror(editorContainer, {
       value: "",
       mode: LANGUAGE_MODE_MAP[languageSelect.value],
-      theme: themeSelect.value,
+      theme: currentGlobalTheme,
       lineNumbers: true,
       indentUnit: 4,
       tabSize: 4,
       lineWrapping: true
     });
 
-    function applyEditorSettings() {
-      const lang = languageSelect.value;
-      const theme = themeSelect.value;
-      editor.setOption("mode", LANGUAGE_MODE_MAP[lang] || "text/plain");
-      editor.setOption("theme", theme);
+    function applyGlobalTheme(themeName) {
+      currentGlobalTheme = VALID_THEMES.has(themeName) ? themeName : "synthwave84";
+      document.body.setAttribute("data-ui-theme", currentGlobalTheme);
+      localStorage.setItem(THEME_STORAGE_KEY, currentGlobalTheme);
+
+      themeSelects.forEach((sel) => {
+        if (sel.value !== currentGlobalTheme) {
+          sel.value = currentGlobalTheme;
+        }
+      });
+
+      editor.setOption("theme", currentGlobalTheme);
+      viewerEditors.forEach((vEditor) => {
+        vEditor.setOption("theme", currentGlobalTheme);
+      });
     }
 
-    languageSelect.addEventListener("change", applyEditorSettings);
-    themeSelect.addEventListener("change", applyEditorSettings);
+    function applyEditorLanguage() {
+      const lang = languageSelect.value;
+      editor.setOption("mode", LANGUAGE_MODE_MAP[lang] || "text/plain");
+    }
+
+    applyGlobalTheme(currentGlobalTheme);
+
+    themeSelects.forEach((sel) => {
+      sel.addEventListener("change", (e) => {
+        applyGlobalTheme(e.target.value);
+      });
+    });
+
+    languageSelect.addEventListener("change", applyEditorLanguage);
 
     let editingMemoId = null;
 
@@ -504,8 +730,7 @@
       editingMemoId = null;
       memoTitleInput.value = "";
       languageSelect.value = "text";
-      themeSelect.value = "monokai";
-      applyEditorSettings();
+      applyEditorLanguage();
       editor.setValue("");
       saveMemoBtn.textContent = "메모 저장";
       cancelEditBtn.classList.add("hidden");
@@ -573,7 +798,6 @@
       const title = memoTitleInput.value.trim();
       const content = editor.getValue();
       const language = languageSelect.value;
-      const theme = themeSelect.value;
 
       if (!title && !content.trim()) {
         setMemoMessage("제목이나 내용 중 하나는 입력해 주세요.");
@@ -590,7 +814,6 @@
             title: title || "제목 없음",
             content,
             language,
-            theme,
             updatedAt: serverTimestamp()
           });
           setMemoMessage("메모가 수정되었습니다.");
@@ -599,7 +822,6 @@
             title: title || "제목 없음",
             content,
             language,
-            theme,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp()
           });
@@ -618,6 +840,7 @@
     });
 
     async function loadMemos(uid) {
+      viewerEditors.length = 0;
       memoListEl.innerHTML = '<p class="empty">메모를 불러오는 중...</p>';
       try {
         const q = query(collection(db, "users", uid, "memos"), orderBy("createdAt", "desc"));
@@ -632,7 +855,6 @@
         snapshot.forEach((docSnap) => {
           const data = docSnap.data();
           const memoLang = LANGUAGE_MODE_MAP[data.language] ? data.language : "text";
-          const memoTheme = THEME_LABEL_MAP[data.theme] ? data.theme : "monokai";
 
           const item = document.createElement("div");
           item.className = "memo-item";
@@ -651,12 +873,7 @@
           langBadge.className = "badge";
           langBadge.textContent = memoLang;
 
-          const themeBadge = document.createElement("span");
-          themeBadge.className = "badge theme-badge";
-          themeBadge.textContent = THEME_LABEL_MAP[memoTheme] || memoTheme;
-
           badgesEl.appendChild(langBadge);
-          badgesEl.appendChild(themeBadge);
           headerEl.appendChild(titleEl);
           headerEl.appendChild(badgesEl);
 
@@ -685,8 +902,7 @@
             editingMemoId = docSnap.id;
             memoTitleInput.value = data.title || "";
             languageSelect.value = memoLang;
-            themeSelect.value = memoTheme;
-            applyEditorSettings();
+            applyEditorLanguage();
             editor.setValue(data.content || "");
             saveMemoBtn.textContent = "수정 완료";
             cancelEditBtn.classList.remove("hidden");
@@ -720,15 +936,15 @@
           item.appendChild(footerEl);
           memoListEl.appendChild(item);
 
-          // 읽기 전용 하이라이팅 뷰어 렌더링
-          CodeMirror(highlightBox, {
+          const vEditor = CodeMirror(highlightBox, {
             value: data.content || "",
             mode: LANGUAGE_MODE_MAP[memoLang],
-            theme: memoTheme,
+            theme: currentGlobalTheme,
             readOnly: true,
             lineNumbers: true,
             lineWrapping: true
           });
+          viewerEditors.push(vEditor);
         });
       } catch (err) {
         memoListEl.innerHTML = `<p class="empty" style="color:#dc2626;">불러오기 오류: ${err.message}</p>`;
