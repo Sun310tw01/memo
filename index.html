@@ -169,7 +169,6 @@
       --neon-glow: 0 0 6px rgba(56, 242, 175, 0.45);
     }
 
-    /* 메모 제목·내용 전용 글꼴 프리셋 */
     body[data-memo-font="default"] {
       --memo-title-font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --memo-body-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -277,7 +276,6 @@
       transition: border-color 0.15s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* 메모 제목 입력창에만 전용 글꼴 적용 */
     #memo-title {
       font-family: var(--memo-title-font) !important;
     }
@@ -294,12 +292,50 @@
       border-radius: 10px;
       overflow: hidden;
       box-shadow: var(--neon-glow);
+      max-width: 100%;
     }
 
-    .CodeMirror {
-      height: 240px;
+    /* 작성 에디터: 고정 높이 + 세로 스크롤 + 자동 줄바꿈 */
+    #memo-editor-container .CodeMirror {
+      height: 250px;
+      max-height: 250px;
+      max-width: 100%;
       font-size: 14px;
       line-height: 1.55;
+    }
+
+    /* 저장된 메모 뷰어: 세로 스크롤 제한 + 자동 줄바꿈 */
+    .memo-highlight-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      max-width: 100%;
+    }
+
+    .memo-highlight-box .CodeMirror {
+      height: auto;
+      min-height: 70px;
+      max-height: 280px;
+      max-width: 100%;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* 모든 CodeMirror 영역 가로 넘침 방지 및 세로 스크롤 보장 */
+    .CodeMirror-scroll {
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+    }
+
+    .CodeMirror-lines,
+    .CodeMirror-code,
+    .CodeMirror pre.CodeMirror-line,
+    .CodeMirror pre.CodeMirror-line-like {
+      max-width: 100% !important;
+      white-space: pre-wrap !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
     }
 
     .CodeMirror,
@@ -480,6 +516,7 @@
       padding: 16px;
       background: var(--card-alt);
       transition: background 0.2s ease, border-color 0.2s ease;
+      min-width: 0;
     }
 
     .memo-header {
@@ -491,11 +528,11 @@
       margin-bottom: 10px;
     }
 
-    /* 저장된 메모 카드 제목에만 전용 글꼴 적용 */
     .memo-title {
       font-weight: 700;
       font-size: 1.05rem;
       word-break: break-word;
+      overflow-wrap: anywhere;
       font-family: var(--memo-title-font) !important;
     }
 
@@ -513,18 +550,6 @@
       background: var(--badge-bg);
       color: var(--badge-text);
       box-shadow: var(--neon-glow);
-    }
-
-    .memo-highlight-box {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .memo-highlight-box .CodeMirror {
-      height: auto;
-      max-height: 320px;
     }
 
     .memo-footer {
@@ -792,6 +817,7 @@
       viewerEditors.forEach((vEditor) => {
         vEditor.setOption("theme", currentGlobalTheme);
       });
+      refreshAllMemoEditors();
     }
 
     function applyMemoFont(fontName) {
@@ -1060,6 +1086,7 @@
           });
           viewerEditors.push(vEditor);
         });
+        refreshAllMemoEditors();
       } catch (err) {
         memoListEl.innerHTML = `<p class="empty" style="color:#dc2626;">불러오기 오류: ${err.message}</p>`;
       }
