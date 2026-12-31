@@ -295,16 +295,22 @@
       max-width: 100%;
     }
 
-    /* 작성 에디터: 고정 높이 + 세로 스크롤 + 자동 줄바꿈 */
+    /* 작성 에디터 세로 스크롤 고정 */
     #memo-editor-container .CodeMirror {
-      height: 250px;
-      max-height: 250px;
+      height: 250px !important;
       max-width: 100%;
       font-size: 14px;
       line-height: 1.55;
     }
 
-    /* 저장된 메모 뷰어: 세로 스크롤 제한 + 자동 줄바꿈 */
+    #memo-editor-container .CodeMirror-scroll {
+      height: 250px !important;
+      max-height: 250px !important;
+      overflow-y: scroll !important;
+      overflow-x: hidden !important;
+    }
+
+    /* 저장된 메모 뷰어 세로 스크롤 고정 */
     .memo-highlight-box {
       border: 1px solid var(--border);
       border-radius: 9px;
@@ -314,20 +320,20 @@
     }
 
     .memo-highlight-box .CodeMirror {
-      height: auto;
-      min-height: 70px;
-      max-height: 280px;
+      height: 240px !important;
       max-width: 100%;
       font-size: 14px;
       line-height: 1.55;
     }
 
-    /* 모든 CodeMirror 영역 가로 넘침 방지 및 세로 스크롤 보장 */
-    .CodeMirror-scroll {
-      overflow-y: auto !important;
+    .memo-highlight-box .CodeMirror-scroll {
+      height: 240px !important;
+      max-height: 240px !important;
+      overflow-y: scroll !important;
       overflow-x: hidden !important;
     }
 
+    /* 한 줄이 칸을 넘어가면 다음 줄로 줄바꿈 */
     .CodeMirror-lines,
     .CodeMirror-code,
     .CodeMirror pre.CodeMirror-line,
@@ -799,12 +805,13 @@
       tabSize: 4,
       lineWrapping: true
     });
+    editor.setSize("100%", 250);
 
     function refreshAllMemoEditors() {
       setTimeout(() => {
         editor.refresh();
         viewerEditors.forEach((vEditor) => vEditor.refresh());
-      }, 30);
+      }, 40);
     }
 
     function applyGlobalTheme(themeName) {
@@ -1084,6 +1091,7 @@
             lineNumbers: true,
             lineWrapping: true
           });
+          vEditor.setSize("100%", 240);
           viewerEditors.push(vEditor);
         });
         refreshAllMemoEditors();
